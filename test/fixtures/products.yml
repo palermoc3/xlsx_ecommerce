@@ -1,0 +1,21 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyString
+  description: MyText
+  brand: MyString
+  price: 9.99
+  cost_price: 9.99
+  stock: 1
+  active: false
+  category: one
+
+two:
+  name: MyString
+  description: MyText
+  brand: MyString
+  price: 9.99
+  cost_price: 9.99
+  stock: 1
+  active: false
+  category: two
