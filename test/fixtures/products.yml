@@ -1,21 +1,19 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
-
 one:
-  name: MyString
-  description: MyText
-  brand: MyString
-  price: 9.99
-  cost_price: 9.99
-  stock: 1
-  active: false
+  name: Produto Um
+  description: Descricao do produto um
+  brand: MarcaX
+  price: 199.90
+  cost_price: 99.90
+  stock: 50
+  active: true
   category: one
 
 two:
-  name: MyString
-  description: MyText
-  brand: MyString
-  price: 9.99
-  cost_price: 9.99
-  stock: 1
-  active: false
+  name: Produto Dois
+  description: Descricao do produto dois
+  brand: MarcaY
+  price: 89.90
+  cost_price: 39.90
+  stock: 30
+  active: true
   category: two

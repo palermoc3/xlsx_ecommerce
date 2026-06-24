@@ -1,15 +1,13 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
-
 one:
-  code: MyString
-  discount_type: 1
-  discount_value: 9.99
-  active: false
-  expires_at: 2026-06-22 17:05:33
+  code: PROMO10
+  discount_type: percentage
+  discount_value: 10
+  active: true
+  expires_at: 2026-12-31 23:59:59
 
 two:
-  code: MyString
-  discount_type: 1
-  discount_value: 9.99
-  active: false
-  expires_at: 2026-06-22 17:05:33
+  code: PROMO20
+  discount_type: fixed
+  discount_value: 20
+  active: true
+  expires_at: 2026-12-31 23:59:59

@@ -1,21 +1,17 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
-
 one:
-  name: MyString
-  email: MyString
-  birth_date: 2026-06-22
-  gender: 1
-  city: MyString
-  state: MyString
-  customer_since: 2026-06-22
+  name: "Ana Silva"
+  email: "ana.silva@example.com"
+  birth_date: "1995-05-15"
+  state: "SP"
   vip: false
+  cpf: "12345678901"
+  phone: "11999999999"
 
 two:
-  name: MyString
-  email: MyString
-  birth_date: 2026-06-22
-  gender: 1
-  city: MyString
-  state: MyString
-  customer_since: 2026-06-22
-  vip: false
+  name: "Carlos Souza"
+  email: "carlos.souza@example.com"
+  birth_date: "1988-10-22"
+  state: "RJ"
+  vip: true
+  cpf: "98765432100"
+  phone: "21988888888"

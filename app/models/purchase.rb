@@ -1,25 +1,14 @@
 class Purchase < ApplicationRecord
   belongs_to :user
   belongs_to :coupon, optional: true
+  # Mapeamento do Payment Method (0 = pix, 1 = credit_card...)
+  enum :payment_method, { pix: 0, credit_card: 1, debit_card: 2, boleto: 3 }
 
-  enum :status, {
-  pending: 0,
-  paid: 1,
-  shipped: 2,
-  delivered: 3,
-  cancelled: 4,
-  refunded: 5
-}
+  # Mapeamento do Status (0 = pending, 1 = paid...)
+  enum :status, { pending: 0, paid: 1, shipped: 2, delivered: 3, cancelled: 4 }
 
-enum :payment_method, {
-  pix: 0,
-  credit_card: 1,
-  debit_card: 2,
-  boleto: 3
-}
+  has_many :item_purchases
 
-has_many :item_purchases
-  
   # Validações padrão para garantir que os números existam
   validates :subtotal, :shipping_cost, :discount_amount, :total_amount, presence: true, numericality: { greater_than_or_equal_to: 0 }
 

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_06_22_211029) do
+ActiveRecord::Schema[8.1].define(version: 2026_06_24_001423) do
   create_table "cart_items", force: :cascade do |t|
     t.integer "cart_id", null: false
     t.datetime "created_at", null: false
@@ -45,6 +45,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_22_211029) do
     t.decimal "discount_value"
     t.datetime "expires_at"
     t.datetime "updated_at", null: false
+    t.index ["code"], name: "index_coupons_on_code", unique: true
   end
 
   create_table "departments", force: :cascade do |t|
@@ -86,24 +87,28 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_22_211029) do
     t.text "description"
     t.string "name"
     t.decimal "price", precision: 10, scale: 2, null: false
+    t.integer "quantity", default: 0, null: false
     t.integer "stock", default: 0, null: false
     t.datetime "updated_at", null: false
     t.index ["category_id"], name: "index_products_on_category_id"
   end
 
   create_table "purchases", force: :cascade do |t|
-    t.integer "coupon_id", null: false
+    t.integer "coupon_id"
     t.datetime "created_at", null: false
-    t.decimal "discount_amount", precision: 10, scale: 2, null: false
-    t.integer "payment_method"
+    t.decimal "discount_amount", precision: 10, scale: 2, default: "0.0", null: false
+    t.integer "payment_method", default: 0, null: false
     t.datetime "purchase_date"
-    t.decimal "shipping_cost", precision: 10, scale: 2, null: false
-    t.integer "status"
+    t.decimal "shipping_cost", precision: 10, scale: 2, default: "0.0", null: false
+    t.integer "status", default: 0, null: false
     t.decimal "subtotal", precision: 10, scale: 2, null: false
     t.decimal "total_amount", precision: 10, scale: 2, null: false
     t.datetime "updated_at", null: false
     t.integer "user_id", null: false
     t.index ["coupon_id"], name: "index_purchases_on_coupon_id"
+    t.index ["payment_method"], name: "index_purchases_on_payment_method"
+    t.index ["purchase_date"], name: "index_purchases_on_purchase_date"
+    t.index ["status"], name: "index_purchases_on_status"
     t.index ["user_id"], name: "index_purchases_on_user_id"
   end
 
@@ -120,14 +125,19 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_22_211029) do
 
   create_table "users", force: :cascade do |t|
     t.date "birth_date"
+    t.string "cpf", null: false
     t.datetime "created_at", null: false
     t.date "customer_since"
     t.string "email"
     t.integer "gender"
     t.string "name"
+    t.string "phone", null: false
     t.integer "state"
     t.datetime "updated_at", null: false
     t.boolean "vip"
+    t.index ["cpf"], name: "index_users_on_cpf", unique: true
+    t.index ["email"], name: "index_users_on_email", unique: true
+    t.index ["phone"], name: "index_users_on_phone", unique: true
   end
 
   add_foreign_key "cart_items", "carts"
