@@ -3,13 +3,13 @@ require "test_helper"
 
 class UserTest < ActiveSupport::TestCase
   test "valido com dados corretos" do
-    user = User.new(
+    user = User.create!(
       name: "Ana Lima", 
       email: "ana@example.com", 
       birth_date: 25.years.ago.to_date, 
       state: "SP", # Garantindo formato compatível com sua regra/enum
       cpf: Faker::IdNumber.unique.brazilian_cpf,
-      phone: "(11) 99999-9999"
+      phone: "(11) 99999-9993"
     )
     assert user.valid?, "O usuário deveria ser válido com todos os dados preenchidos"
   end
